@@ -32,6 +32,32 @@ namespace Customer_service
             }
 
         }
+
+        public static void GetAllUnfinishedDeviceInfo(TechServiceDbContext ctx)
+        {
+            var repairOrderResult = ctx.RepairOrders
+                .Where(c => c.IsCompleted == false)
+                .Select(c => new
+                {
+                    c.Id,
+                    c.ReportedProblem,
+                    c.DeviceId,
+                    c.Device.Model
+                })
+                .ToList();
+            int i = 0;
+            foreach (var order in repairOrderResult)
+            {
+                var devices = ctx.Devices
+                    .Where(d => d.Id == repairOrderResult[i].DeviceId)
+                    .Select(d => new {
+
+                    })
+                    .ToList();
+                Console.WriteLine($"Id: {order.Id}, Report: {order.ReportedProblem}, Devices: {devices[0]}");
+                i++;
+            }
+        }
         
     }
 }
