@@ -17,10 +17,10 @@ namespace Customer_service.Data
         {
 
         }
-        DbSet <Models.Customer> Customers { get; set; }
-        DbSet <Models.Device> Devices { get; set; }
-        DbSet <Models.RepairTask> RepairTasks { get; set; }
-        DbSet <Models.RepairOrder> RepairOrders { get; set; }
+        public DbSet <Models.Customer> Customers { get; set; }
+        public DbSet <Models.Device> Devices { get; set; }
+        public DbSet <Models.RepairTask> RepairTasks { get; set; }
+        public DbSet <Models.RepairOrder> RepairOrders { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
